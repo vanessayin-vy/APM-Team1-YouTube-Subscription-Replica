@@ -24,11 +24,11 @@ class DisqusErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySta
   }
 
   public componentDidMount() {
-    window.addEventListener('error', this.handleGlobalError);
+    window.addEventListener('error', this.handleGlobalError, true);
   }
 
   public componentWillUnmount() {
-    window.removeEventListener('error', this.handleGlobalError);
+    window.removeEventListener('error', this.handleGlobalError, true);
   }
 
   private handleGlobalError = (event: ErrorEvent) => {
@@ -38,6 +38,7 @@ class DisqusErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySta
     ) {
       // Intercept and prevent bubbling
       event.preventDefault();
+      event.stopPropagation();
     }
   };
 
