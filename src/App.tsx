@@ -14,6 +14,7 @@ import { SubscriptionCard } from './components/SubscriptionCard';
 import { CreateFolderModal } from './components/CreateFolderModal';
 import { AddToFolderModal } from './components/AddToFolderModal';
 import { ChannelFeedDrawer } from './components/ChannelFeedDrawer';
+import { DisqusForum } from './components/DisqusForum';
 
 export default function App() {
   // App Core State
@@ -368,6 +369,9 @@ export default function App() {
               </div>
             )}
           </section>
+
+          {/* Disqus Forum */}
+          <DisqusForum />
         </main>
       </div>
 
