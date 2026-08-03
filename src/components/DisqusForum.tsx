@@ -17,7 +17,7 @@ export const DisqusForum: React.FC = () => {
         <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
           <span className="material-symbols-outlined text-orange-400 text-2xl">forum</span>
           <div>
-            <h3 className="text-xl font-bold text-white">Community Discussion / 社區討論</h3>
+            <h3 className="text-xl font-bold text-white">Community Discussion</h3>
             <p className="text-xs text-gray-400 mt-0.5">Share feedback and discuss YouTube subscription tools with the community</p>
           </div>
         </div>
