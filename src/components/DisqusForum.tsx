@@ -8,7 +8,7 @@ export const DisqusForum: React.FC = () => {
     url: typeof window !== 'undefined' ? window.location.href : 'https://youtube-improved.app',
     identifier: 'youtube-improved-main-forum',
     title: 'YouTube Subscriptions Community Discussion',
-    language: 'zh_TW',
+    language: 'en',
   };
 
   return (
