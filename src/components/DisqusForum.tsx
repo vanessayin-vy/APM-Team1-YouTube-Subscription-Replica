@@ -1,6 +1,46 @@
-import React from 'react';
+import React, { Component, ErrorInfo, ReactNode } from 'react';
 // @ts-ignore
 import { DiscussionEmbed } from 'disqus-react';
+
+interface ErrorBoundaryProps {
+  children: ReactNode;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class DisqusErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  public state: ErrorBoundaryState = {
+    hasError: false,
+  };
+
+  public static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.warn('Disqus embed script error intercepted:', error, errorInfo);
+  }
+
+  public render() {
+    if (this.state.hasError) {
+      return (
+        <div className="text-center py-8 text-gray-400 text-sm">
+          <p className="mb-2">Unable to load discussion forum at this time.</p>
+          <button
+            onClick={() => this.setState({ hasError: false })}
+            className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs transition-colors cursor-pointer"
+          >
+            Retry Loading Comments
+          </button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
 
 export const DisqusForum: React.FC = () => {
   const disqusShortname = 'youtube-improved';
@@ -22,9 +62,12 @@ export const DisqusForum: React.FC = () => {
           </div>
         </div>
         <div className="bg-white/5 rounded-xl p-4 min-h-[200px]">
-          <DiscussionEmbed shortname={disqusShortname} config={disqusConfig} />
+          <DisqusErrorBoundary>
+            <DiscussionEmbed shortname={disqusShortname} config={disqusConfig} />
+          </DisqusErrorBoundary>
         </div>
       </div>
     </section>
   );
 };
+
