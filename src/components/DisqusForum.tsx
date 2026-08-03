@@ -20,8 +20,26 @@ class DisqusErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySta
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.warn('Disqus embed script error intercepted:', error, errorInfo);
+    console.warn('Disqus embed error intercepted:', error, errorInfo);
   }
+
+  public componentDidMount() {
+    window.addEventListener('error', this.handleGlobalError);
+  }
+
+  public componentWillUnmount() {
+    window.removeEventListener('error', this.handleGlobalError);
+  }
+
+  private handleGlobalError = (event: ErrorEvent) => {
+    if (
+      event.message === 'Script error.' ||
+      (event.filename && (event.filename.includes('disqus') || event.filename.includes('disquscdn')))
+    ) {
+      // Intercept and prevent bubbling
+      event.preventDefault();
+    }
+  };
 
   public render() {
     if (this.state.hasError) {
